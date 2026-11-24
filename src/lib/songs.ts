@@ -335,11 +335,11 @@ export const FALLBACK_SONGS: Song[] = [
     is_premium: false,
   },
   {
-    id: "fallback-dancing-machine-dance",
-    title: "Dancing Machine (Turbo Club Mix)",
+    id: "fallback-spinning-around",
+    title: "Spinning Around ",
     artist: "Written by Shirwell Bancan",
-    desc: DANCE_VERSION_LABEL,
-    year: 2025,
+    desc: "Shirwell Bancan",
+    year: 2026,
     audio_url: SPINNING_AROUND_AUDIO_PATH,
     cover_image: null,
     is_premium: false,
@@ -498,7 +498,7 @@ function isRideTheNightAwayTrack(title: string | null | undefined): boolean {
 
 function isSpinningAroundTrack(title: string | null | undefined): boolean {
   const t = normalizeTitle(title);
-  return t === "spinning around" || t.startsWith("spinning around");
+  return t === "spinning around" || t.startsWith("spinning around") || t === "spinning around ";
 }
 
 /** Supabase rows for “Spinning Around” use the bundled MP3 */
@@ -507,7 +507,7 @@ function applyBundledSpinningAroundAudio(songs: Song[]): Song[] {
     isSpinningAroundTrack(s.title) ? { ...s, audio_url: SPINNING_AROUND_AUDIO_PATH } : s
   );
 }
-  
+
 /** Supabase rows for “Ride the Night Away” use the bundled MP3 */
 function applyBundledRideTheNightAwayAudio(songs: Song[]): Song[] {
   return songs.map((s) =>
