@@ -15,6 +15,7 @@ Your AdSense **Low value content** rejection does **not** block AdMob paid ads i
 2. `AdMobNativeProvider` in the site layout initializes `@capacitor-community/admob`.
 3. UMP consent runs, then an **adaptive banner** shows at the bottom (Android `1240791400`, iOS `5537125026`).
 4. AdSense `<ins>` units are **hidden** in the native shell to avoid duplicate ads.
+5. Native app IDs are registered in Android's `AndroidManifest.xml` and iOS's `Info.plist`; the iOS tracking usage string is required by the tracking prompt.
 
 ## Env (.env / native build)
 
