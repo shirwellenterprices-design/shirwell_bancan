@@ -1,7 +1,7 @@
 import type { Song } from "@/types/song";
 
 /** Default art for every track. */
-export const DEFAULT_PLAYER_ARTWORK = "/shirwell-player-artwork.png";
+export const DEFAULT_PLAYER_ARTWORK = "/shirwell-icon-192.png";
 
 export const POSTER_ARTWORK = DEFAULT_PLAYER_ARTWORK;
 
