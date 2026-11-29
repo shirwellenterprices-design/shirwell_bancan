@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 /** Google-inspired auth surfaces — clean card on the site background. */
-export const authPageBgClass = "bg-background";
+export const authPageBgClass = "bg-transparent";
 
 export const authOverlayClass = "bg-background/90 backdrop-blur-sm";
 

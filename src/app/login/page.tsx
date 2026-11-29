@@ -32,7 +32,7 @@ export default async function LoginPage({
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-[100dvh] items-center justify-center bg-background px-4">
+        <div className="flex min-h-[100dvh] items-center justify-center bg-transparent px-4">
           <p className="text-sm font-medium text-zinc-400">
             Loading...
           </p>
