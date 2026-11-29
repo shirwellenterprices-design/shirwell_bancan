@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import type { Song } from "@/types/song";
 import { usePlayer } from "@/contexts/player-context";
 import { MarketingHeader } from "./marketing-header";
@@ -38,7 +39,17 @@ export function HomeContent({ songs, children }: HomeContentProps) {
         {/* Hero — luxury gold gradient + glass */}
         <section className="border-b border-white/[0.06] px-4 py-12 sm:px-6 sm:py-16">
           <div className="mx-auto max-w-6xl overflow-hidden rounded-3xl border border-[#FFC107]/15 bg-gradient-to-br from-[#1a1510] via-[#2a2218] to-[#14110e] p-[1px] shadow-[0_0_80px_rgba(255,193,7,0.08)]">
-            <div className="rounded-[22px] bg-black/40 px-6 py-14 text-center backdrop-blur-md sm:px-12 sm:py-20">
+            <div className="relative rounded-[22px] bg-black/40 px-6 py-14 text-center backdrop-blur-md sm:px-12 sm:py-20">
+              <span className="absolute left-4 top-4 z-10 h-14 w-14 overflow-hidden rounded-full ring-2 ring-[#FFC107]/60 sm:left-6 sm:top-6 sm:h-16 sm:w-16">
+                <Image
+                  src="/about/shirwell-about-portrait.jpeg"
+                  alt={`Portrait of ${SITE_NAME}`}
+                  fill
+                  sizes="(max-width: 640px) 56px, 64px"
+                  className="object-cover object-[center_30%]"
+                  priority
+                />
+              </span>
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#FFC107]/90">
                 {APP_NAME}
               </p>
