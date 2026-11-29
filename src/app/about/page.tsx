@@ -13,7 +13,7 @@ const glassCard =
   "rounded-xl border border-white/[0.06] bg-[rgba(255,255,255,0.05)] backdrop-blur-md";
 
 export const metadata: Metadata = {
-  title: "About Shirwell Bancan — Shirwell Music",
+  title: "About Me — Shirwell Bancan | Shirwell Music",
   description:
     "About Shirwell Bancan — 45 years of original Shirwell music. Singer, songwriter, and performer Shirwell Bancan. Official Shirwell site.",
   keywords: ["shirwell bancan", "shirwell", "shirwell music", "about Shirwell"],
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     description:
       "The story behind Shirwell and Shirwell Bancan — decades of original Shirwell music.",
     url: "/about",
-    images: [{ url: "/about/shirwell-bancan-poster.png", alt: `${SITE_NAME} — 45 years of original songs` }],
+    images: [{ url: "/about/shirwell-about-portrait.jpeg", alt: `${SITE_NAME} portrait — 45 years of original songs` }],
   },
 };
 
@@ -33,27 +33,49 @@ export default function AboutPage() {
       <JsonLdScript data={getBrandFaqJsonLd(absoluteUrl(HOME_PATH))} />
       <div className="page-shell">
       <MarketingHeader />
-      <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-10 sm:px-6 sm:py-14">
+      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-10 sm:px-6 sm:py-14">
         <article className="space-y-8">
-          <header className={`${glassCard} overflow-hidden p-6 sm:p-8`}>
-            <div className="relative mx-auto max-w-md">
+          <header className={`${glassCard} grid overflow-hidden md:grid-cols-[minmax(280px,0.8fr)_minmax(0,1.2fr)]`}>
+            <div className="relative min-h-[520px] overflow-hidden bg-black/30 sm:min-h-[600px] md:min-h-[620px]">
               <Image
-                src="/about/shirwell-bancan-poster.png"
-                alt={`${SITE_NAME} — Experience 45 years of original songs`}
-                width={560}
-                height={860}
-                className="h-auto w-full rounded-lg shadow-[0_0_48px_rgba(255,193,7,0.12)]"
+                src="/about/shirwell-about-portrait.jpeg"
+                alt={`Portrait of ${SITE_NAME}`}
+                width={768}
+                height={1706}
+                sizes="(max-width: 767px) 100vw, 38vw"
+                className="h-full w-full object-cover object-center"
                 priority
               />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
             </div>
-            <div className="mt-8 text-center">
-              <h1 className="font-serif text-2xl font-semibold text-[#FFC107] sm:text-3xl">
-                About Shirwell Bancan — Shirwell Music
-              </h1>
-              <p className="mt-3 text-base font-medium tracking-wide text-zinc-200 sm:text-lg">
-                Experience 45 Years of Original Songs
+            <div className="flex flex-col justify-center px-6 py-10 sm:px-10 sm:py-12">
+              <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#FFC107]/75">
+                About me
               </p>
-              <p className="mt-1 text-sm text-zinc-400">From Shirwell Bancan</p>
+              <h1 className="mt-4 font-serif text-3xl font-semibold leading-tight text-[#FFC107] sm:text-4xl">
+                Shirwell Bancan
+              </h1>
+              <p className="mt-5 max-w-xl text-lg leading-relaxed text-zinc-100 sm:text-xl">
+                Singer, songwriter, producer, and performer.
+              </p>
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-zinc-300 sm:text-[15px]">
+                For more than 45 years, I have turned real moments into original songs —
+                heartfelt ballads, driving rock, and melodies made to stay with you.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link
+                  href="/music"
+                  className="rounded-lg border border-[#FFC107]/30 bg-[#FFC107] px-4 py-2.5 text-sm font-semibold text-black transition hover:bg-[#FFD54F]"
+                >
+                  Listen to my music
+                </Link>
+                <Link
+                  href="/discography"
+                  className="rounded-lg border border-white/10 bg-white/[0.05] px-4 py-2.5 text-sm font-semibold text-zinc-100 transition hover:border-[#FFC107]/30"
+                >
+                  View discography
+                </Link>
+              </div>
             </div>
           </header>
 
@@ -170,12 +192,6 @@ export default function AboutPage() {
                   Flowers
                 </Link>{" "}
                 — Nati Roses and special bunches from a long-standing partnership.
-              </li>
-              <li>
-                <Link href="/discography" className="text-[#FFC107] underline-offset-2 hover:underline">
-                  Discography
-                </Link>{" "}
-                — track-by-track notes for the Black Horse album and streaming catalogue.
               </li>
               <li>
                 <Link href="/journal" className="text-[#FFC107] underline-offset-2 hover:underline">

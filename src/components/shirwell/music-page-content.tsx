@@ -120,7 +120,7 @@ export function MusicPageContent({ songs }: MusicPageContentProps) {
         <div className="absolute inset-0 bg-[#0a0806]" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_90%_60%_at_50%_-8%,rgba(255,193,7,0.24),transparent_58%)]" />
         <Image
-          src={thumbSrc}
+          src="/shirwell-music-background.png"
           alt=""
           fill
           className="scale-125 object-cover object-center opacity-20 blur-3xl"

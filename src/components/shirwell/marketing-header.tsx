@@ -25,6 +25,7 @@ const NAV_LINKS = [
   { href: "/journal", label: "Journal" },
   { href: "/products", label: "Products" },
   { href: "/cds", label: "CD's" },
+  { href: "/about", label: "About Me" },
   { href: "/premium", label: "Premium" },
 ] as const;
 
@@ -41,10 +42,6 @@ function linkIsActive(pathname: string, href: string): boolean {
 export function MarketingHeader() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
-
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [pathname]);
 
   useEffect(() => {
     if (!menuOpen) return;
