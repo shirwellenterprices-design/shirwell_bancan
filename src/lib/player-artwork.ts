@@ -1,11 +1,11 @@
 import type { Song } from "@/types/song";
 
-/** Default art for every track — Shirwell Bancan poster (horse, gold circle). */
-export const DEFAULT_PLAYER_ARTWORK = "/about/shirwell-bancan-poster.png";
+/** Default art for every track. */
+export const DEFAULT_PLAYER_ARTWORK = "/shirwell-player-artwork.png";
 
 export const POSTER_ARTWORK = DEFAULT_PLAYER_ARTWORK;
 
-/** All music uses the Shirwell Bancan poster unless a per-song cover is added later. */
+/** All music uses the shared Shirwell player artwork unless a per-song cover is added later. */
 export function getPlayerArtworkSrc(
   _song: Pick<Song, "cover_image"> | null | undefined,
 ): string {
