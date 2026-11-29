@@ -36,17 +36,18 @@ export default function AboutPage() {
       <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-10 sm:px-6 sm:py-14">
         <article className="space-y-8">
           <header className={`${glassCard} grid overflow-hidden md:grid-cols-[minmax(280px,0.8fr)_minmax(0,1.2fr)]`}>
-            <div className="relative min-h-[520px] overflow-hidden bg-black/30 sm:min-h-[600px] md:min-h-[620px]">
-              <Image
-                src="/about/shirwell-about-portrait.jpeg"
-                alt={`Portrait of ${SITE_NAME}`}
-                width={768}
-                height={1706}
-                sizes="(max-width: 767px) 100vw, 38vw"
-                className="h-full w-full object-cover object-center"
-                priority
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
+            <div className="relative flex min-h-[520px] items-center justify-center overflow-hidden bg-black/30 p-8 sm:min-h-[600px] md:min-h-[620px]">
+              <div className="relative aspect-square w-full max-w-[420px] overflow-hidden rounded-full ring-2 ring-[#FFC107]/50 ring-offset-4 ring-offset-black/20">
+                <Image
+                  src="/about/shirwell-about-portrait.jpeg"
+                  alt={`Portrait of ${SITE_NAME}`}
+                  fill
+                  sizes="(max-width: 767px) calc(100vw - 4rem), 420px"
+                  className="object-cover object-[center_30%]"
+                  priority
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
+              </div>
             </div>
             <div className="flex flex-col justify-center px-6 py-10 sm:px-10 sm:py-12">
               <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#FFC107]/75">
