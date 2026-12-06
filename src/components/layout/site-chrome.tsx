@@ -5,12 +5,13 @@ import { SiteFooter } from "@/components/shirwell/site-footer";
 import { AppleMusicMiniPlayer } from "@/components/shirwell/apple-music-mini-player";
 import { LazyAiSupportChat } from "@/components/support/lazy-ai-support-chat";
 
-/** Hides consumer chrome (footer, player, chat) on admin routes. */
+/** Hides consumer chrome on standalone routes with their own full-screen UI. */
 export function SiteChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isAdmin = pathname.startsWith("/admin");
+  const isStandalonePolicyPage = pathname === "/policies";
 
-  if (isAdmin) {
+  if (isAdmin || isStandalonePolicyPage) {
     return <>{children}</>;
   }
 

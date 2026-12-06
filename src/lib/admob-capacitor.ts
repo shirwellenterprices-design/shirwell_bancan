@@ -76,12 +76,17 @@ export async function initAdMobNativePaidAds(): Promise<void> {
       await AdMob.requestTrackingAuthorization();
     }
 
+    let canRequestAds = consentInfo.canRequestAds;
     if (
+      !canRequestAds &&
       consentInfo.isConsentFormAvailable &&
       consentInfo.status === AdmobConsentStatus.REQUIRED
     ) {
-      await AdMob.showConsentForm();
+      const updatedConsentInfo = await AdMob.showConsentForm();
+      canRequestAds = updatedConsentInfo.canRequestAds;
     }
+
+    if (!canRequestAds) return;
 
     const platform = Capacitor.getPlatform() === "ios" ? "ios" : "android";
     const adId = getAdmobBannerUnitIdForPlatform(platform);
